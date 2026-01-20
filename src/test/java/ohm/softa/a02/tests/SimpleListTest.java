@@ -65,4 +65,23 @@ public class SimpleListTest {
 			assertTrue(i % 2 == 0);
 		}
 	}
+
+	@Test
+	void testFilterEveryThird(){
+		SimpleListImpl result = (SimpleListImpl) testList.filter(new SimpleFilter() {
+			int counter = 0;
+			@Override
+			public boolean include(Object item) {
+				counter++;
+				return counter % 3 == 0;
+			}
+		});
+		int[] expectedValues = {3};
+		int index = 0;
+
+		for (Object o : result) {
+			assertEquals(expectedValues[index], (int) o);
+			index++;
+		}
+	}
 }
